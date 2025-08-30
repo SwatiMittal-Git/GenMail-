@@ -3,205 +3,452 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up & Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>GenMail Registration</title>
     <style>
+        :root {
+            --primary: #007bff;
+            --background: #0a0a0f;
+            --foreground: #ffffff;
+            --muted: #64748b;
+            --border: #1f2937;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
-            min-height: 100vh;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .navbar {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            padding: 1.5rem 4rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 11, 20, 0.95);
+            backdrop-filter: blur(10px);
+            height: 60px;
+            margin-top: 1rem;
         }
+
         .container {
-            max-width: 450px;
-            width: 100%;
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin: 0 auto;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            padding-top: 80px;
         }
-        h1 {
+
+        .header {
             text-align: center;
-            color: #4a5568;
-            margin-bottom: 30px;
-            font-size: 28px;
-            font-weight: 600;
+            margin-bottom: 3rem;
         }
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 100%;
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
+
+        .header p {
+            color: var(--muted);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
         .form-group {
-            display: flex;
-            flex-direction: column;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--foreground);
+            font-size: 1rem;
         }
-        label {
-            font-size: 14px;
-            font-weight: 500;
-            color: #4a5568;
-            margin-bottom: 8px;
-        }
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s ease;
-        }
-        input:focus, select:focus {
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
         }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .required {
+            color: #ff4444;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: #ff4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            border-radius: 8px;
+            height: 55px;
+            width: 55px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
         .skills-container {
             width: 100%;
         }
+
         .skills-input-group {
             display: flex;
             gap: 10px;
             margin-bottom: 10px;
         }
+
         #skillInput {
             flex: 1;
         }
+
         #addSkill {
-            background-color: #48bb78;
-            color: white;
+            background-color: var(--primary);
+            color: #fff;
             border: none;
             padding: 8px 16px;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
             white-space: nowrap;
+            transition: background-color 0.3s ease;
         }
+
+        #addSkill:hover {
+            background-color: #0056b3;
+        }
+
         #skillsList {
             list-style-type: none;
             padding: 0;
             margin-top: 10px;
         }
+
         #skillsList li {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: #e2e8f0;
+            background-color: rgba(255, 255, 255, 0.05);
             padding: 8px 12px;
             margin-bottom: 8px;
-            border-radius: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
         }
+
         #skillsList li button {
-            background-color: #fc8181;
-            color: white;
-            border: none;
+            background-color: transparent;
+            color: #ff4444;
+            border: 1px solid #ff4444;
             padding: 4px 8px;
             border-radius: 4px;
             cursor: pointer;
             font-size: 12px;
         }
-        button[type="submit"] {
-            background-color: #667eea;
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            width: 100%;
-            margin-top: 10px;
-        }
-        button[type="submit"]:hover {
-            background-color: #5a67d8;
-            transform: translateY(-1px);
-        }
+
         .toggle {
             text-align: center;
             margin-top: 20px;
             font-size: 14px;
+            color: var(--muted);
         }
+
         .toggle span {
-            color: #667eea;
+            color: var(--primary);
             cursor: pointer;
+            text-decoration: none;
+        }
+
+        .toggle span:hover {
             text-decoration: underline;
         }
+
         .signup-fields {
             display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+            .form-container {
+                padding: 1rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><img src="./logo_genmail.jpg" alt="GenMail Logo"></span>
+            GenMail
+        </a>
+        <div class="nav-links">
+            <a href="landing_page.html" class="btn btn-secondary">Home</a>
+        </div>
+    </nav>
     <div class="container">
-        <h1 id="formTitle">Sign Up</h1>
-        <form id="authForm">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required>
-            </div>
+        <div class="header">
+            <h1 id="formTitle">Welcome to <span style="color: var(--primary);">GenMail</span></h1>
+            <p>Complete your registration to get started</p>
+        </div>
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+        <form id="authForm" class="form-container">
+            <div class="form-section">
+                <h2>Login Details</h2>
+                <div class="form-group">
+                    <label for="username">Username <span class="required">*</span></label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required>
+                </div>
             </div>
 
             <div class="signup-fields">
-                <div class="form-group">
-                    <label for="college">College</label>
-                    <input type="text" id="college" name="college">
-                </div>
-
-                <div class="form-group">
-                    <label for="branch">Branch</label>
-                    <input type="text" id="branch" name="branch">
-                </div>
-
-                <div class="form-group">
-                    <label for="year">Year of Study</label>
-                    <select id="year" name="year">
-                        <option value="">Select Year</option>
-                        <option value="1">1st Year</option>
-                        <option value="2">2nd Year</option>
-                        <option value="3">3rd Year</option>
-                        <option value="4">4th Year</option>
-                        <option value="5">5th Year</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="skills">Skills</label>
-                    <div class="skills-container">
-                        <div class="skills-input-group">
-                            <input type="text" id="skillInput" placeholder="Enter a skill">
-                            <button type="button" id="addSkill">Add Skill</button>
+                <div class="form-section">
+                    <h2>Contact Information</h2>
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="gender" value="male" required>
+                                Male
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="female">
+                                Female
+                            </label>
                         </div>
-                        <ul id="skillsList"></ul>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age <span class="required">*</span></label>
+                        <input type="number" id="age" name="age" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Contact Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationality">Nationality <span class="required">*</span></label>
+                        <select id="nationality" name="nationality" required>
+                            <option value="">Select Nationality</option>
+                            <option value="AF">Afghanistan</option>
+                            <option value="US">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <!-- Add more options as needed -->
+                        </select>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label for="title">Job Title</label>
-                    <input type="text" id="title" name="title">
+
+                <div class="form-section">
+                    <h2>Educational Qualifications</h2>
+                    <div class="form-group">
+                        <label for="college">College <span class="required">*</span></label>
+                        <input type="text" id="college" name="college" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Branch <span class="required">*</span></label>
+                        <input type="text" id="branch" name="branch" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Year of Study <span class="required">*</span></label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5">5th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Skills <span class="required">*</span></label>
+                        <div class="skills-container">
+                            <div class="skills-input-group">
+                                <input type="text" id="skillInput" placeholder="Enter a skill">
+                                <button type="button" id="addSkill">Add Skill</button>
+                            </div>
+                            <ul id="skillsList"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Work Experience</h2>
+                    <div class="form-group">
+                        <label>Do you have any prior work experience? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="hasExperience" value="yes" required>
+                                Yes
+                            </label>
+                            <label>
+                                <input type="radio" name="hasExperience" value="no" required>
+                                No
+                            </label>
+                        </div>
+                    </div>
+                    <div id="experienceFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="company">Company Name <span class="required">*</span></label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role <span class="required">*</span></label>
+                            <input type="text" id="role" name="role">
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Duration <span class="required">*</span></label>
+                            <input type="text" id="duration" name="duration" placeholder="e.g., 2 years">
+                        </div>
+                        <div class="form-group">
+                            <label for="projects">Projects <span class="required">*</span></label>
+                            <textarea id="projects" name="projects" rows="3" placeholder="Briefly describe the projects you worked on"></textarea>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <button type="submit" id="submitBtn">Sign Up</button>
+            <button type="submit" id="submitBtn" class="submit-btn">Sign Up</button>
             <div class="toggle">
                 <span id="toggleMode">Already have an account? Log In</span>
             </div>
@@ -209,117 +456,175 @@
     </div>
 
     <script>
-        const form = document.getElementById('authForm');
-        const formTitle = document.getElementById('formTitle');
-        const submitBtn = document.getElementById('submitBtn');
-        const toggleMode = document.getElementById('toggleMode');
-        const signupFields = document.querySelector('.signup-fields');
-        const skillInput = document.getElementById('skillInput');
-        const addSkillBtn = document.getElementById('addSkill');
-        const skillsList = document.getElementById('skillsList');
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('authForm');
+            const formTitle = document.getElementById('formTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            const toggleMode = document.getElementById('toggleMode');
+            const signupFields = document.querySelector('.signup-fields');
+            const skillInput = document.getElementById('skillInput');
+            const addSkillBtn = document.getElementById('addSkill');
+            const skillsList = document.getElementById('skillsList');
+            const experienceRadios = document.querySelectorAll('input[name="hasExperience"]');
+            const experienceFieldsDiv = document.getElementById('experienceFields');
 
-        let isSignUp = true;
-        let skills = [];
+            let isSignUp = true;
+            let skills = [];
 
-        function toggleFormMode() {
-            isSignUp = !isSignUp;
-            if (isSignUp) {
-                formTitle.textContent = 'Sign Up';
-                submitBtn.textContent = 'Sign Up';
-                toggleMode.textContent = "Already have an account? Log In";
-                signupFields.style.display = 'block';
-            } else {
-                formTitle.textContent = 'Log In';
-                submitBtn.textContent = 'Log In';
-                toggleMode.textContent = "Don't have an account? Sign Up";
-                signupFields.style.display = 'none';
+            function toggleFormMode() {
+                isSignUp = !isSignUp;
+                if (isSignUp) {
+                    formTitle.innerHTML = 'Welcome to <span style="color: var(--primary);">GenMail</span>';
+                    submitBtn.textContent = 'Sign Up';
+                    toggleMode.textContent = "Already have an account? Log In";
+                    signupFields.style.display = 'block';
+                } else {
+                    formTitle.innerHTML = 'Log In to <span style="color: var(--primary);">GenMail</span>';
+                    submitBtn.textContent = 'Log In';
+                    toggleMode.textContent = "Don't have an account? Sign Up";
+                    signupFields.style.display = 'none';
+                }
             }
-        }
 
-        function addSkill() {
-            const skill = skillInput.value.trim();
-            if (skill && !skills.includes(skill)) {
-                skills.push(skill);
+            function addSkill() {
+                const skill = skillInput.value.trim();
+                if (skill && !skills.includes(skill)) {
+                    skills.push(skill);
+                    updateSkillsList();
+                    skillInput.value = '';
+                }
+            }
+
+            function removeSkill(skill) {
+                skills = skills.filter(s => s !== skill);
                 updateSkillsList();
-                skillInput.value = '';
             }
-        }
 
-        function removeSkill(skill) {
-            skills = skills.filter(s => s !== skill);
-            updateSkillsList();
-        }
+            function updateSkillsList() {
+                skillsList.innerHTML = '';
+                skills.forEach(skill => {
+                    const li = document.createElement('li');
+                    li.textContent = skill;
+                    const removeBtn = document.createElement('button');
+                    removeBtn.textContent = 'Remove';
+                    removeBtn.onclick = () => removeSkill(skill);
+                    li.appendChild(removeBtn);
+                    skillsList.appendChild(li);
+                });
+            }
 
-        function updateSkillsList() {
-            skillsList.innerHTML = '';
-            skills.forEach(skill => {
-                const li = document.createElement('li');
-                li.textContent = skill;
-                const removeBtn = document.createElement('button');
-                removeBtn.textContent = 'Remove';
-                removeBtn.onclick = () => removeSkill(skill);
-                li.appendChild(removeBtn);
-                skillsList.appendChild(li);
+            toggleMode.addEventListener('click', toggleFormMode);
+            addSkillBtn.addEventListener('click', addSkill);
+            skillInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkill();
+                }
             });
-        }
 
-        toggleMode.addEventListener('click', toggleFormMode);
-        addSkillBtn.addEventListener('click', addSkill);
-        skillInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
+            experienceRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'yes') {
+                        experienceFieldsDiv.style.display = 'block';
+                        const requiredFields = experienceFieldsDiv.querySelectorAll('input, textarea');
+                        requiredFields.forEach(field => field.required = true);
+                    } else {
+                        experienceFieldsDiv.style.display = 'none';
+                        const fields = experienceFieldsDiv.querySelectorAll('input, textarea');
+                        fields.forEach(field => {
+                            field.required = false;
+                            field.value = '';
+                            removeError(field);
+                        });
+                    }
+                });
+            });
+
+            form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                addSkill();
-            }
-        });
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+                if (validateForm()) {
+                    const formData = new FormData(form);
+                    const payload = Object.fromEntries(formData.entries());
+                    payload.isSignUp = isSignUp;
+                    payload.skills = skills;
 
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+                    try {
+                        const response = await fetch('http://localhost:3000/api/auth', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        });
 
-            let payload = {
-                username,
-                email,
-                password,
-                isSignUp
-            };
+                        const data = await response.json();
+                        console.log('Data:', data);
+                        if (data.success) {
+                            localStorage.setItem('token', data.token);
+                            localStorage.setItem('user', JSON.stringify(data.user));
+                            alert(data.message);
+                            console.log('User:', data.user);
+                            window.location.href = './index.html';
+                        } else {
+                            alert(data.message);
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('An error occurred. Please try again later.');
+                    }
+                }
+            });
 
-            if (isSignUp) {
-                payload = {
-                    ...payload,
-                    college: document.getElementById('college').value,
-                    branch: document.getElementById('branch').value,
-                    year: document.getElementById('year').value,
-                    skills: skills,
-                    title: document.getElementById('title').value
-                };
-            }
+            function validateForm() {
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
 
-            try {
-                const response = await fetch('http://localhost:3000/api/auth', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        showError(field, 'This field is required');
+                    } else {
+                        removeError(field);
+                    }
                 });
 
-                const data = await response.json();
-                console.log('Data:', data);
-                if (data.success) {
-                    localStorage.setItem('token', data.token);
-                    localStorage.setItem('user', JSON.stringify(data.user));
-                    alert(data.message);
-                    console.log('User:', data.user);
-                    window.location.href = './index.html';
-                } else {
-                    alert(data.message);
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    isValid = false;
+                    showError(email, 'Please enter a valid email address');
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('An error occurred. Please try again later.');
+
+                const password = document.getElementById('password');
+                if (password.value.length < 8) {
+                    isValid = false;
+                    showError(password, 'Password must be at least 8 characters long');
+                }
+
+                if (isSignUp && skills.length === 0) {
+                    isValid = false;
+                    showError(skillInput, 'Please add at least one skill');
+                }
+
+                return isValid;
+            }
+
+            function showError(field, message) {
+                removeError(field);
+                const error = document.createElement('div');
+                error.className = 'error';
+                error.textContent = message;
+                field.parentNode.appendChild(error);
+                field.style.borderColor = '#ff4444';
+            }
+
+            function removeError(field) {
+                const error = field.parentNode.querySelector('.error');
+                if (error) {
+                    error.remove();
+                }
+                field.style.borderColor = '';
             }
         });
     </script>

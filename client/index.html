@@ -1,94 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cold Email Generator for Indian Students</title>
+    <title>GenMail - AI-Powered Email Generation</title>
     <style>
-        :root {
-            --primary-color: #007AFF;
-            --background-color: #F2F2F7;
-            --card-background: #FFFFFF;
-            --text-color: #1C1C1E;
-            --border-radius: 10px;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
-            background-color: var(--background-color);
-            color: var(--text-color);
-            line-height: 1.5;
-            padding: 20px;
-            min-height: 100vh;
+            background-color: #0a0b14;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 11, 20, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            border-radius: 8px;
+            height: 55px;
+            width: 55px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
             align-items: center;
         }
 
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+
         .container {
-            max-width: 800px;
-            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: #0066ff;
+            color: white;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #0052cc;
         }
 
         .card {
-            background-color: var(--card-background);
-            border-radius: var(--border-radius);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
         }
 
-        h1,
-        h2 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            text-align: center;
+        h1, h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #0066ff;
         }
 
-        h2 {
-            font-size: 20px;
+        .form-group {
+            margin-bottom: 1.5rem;
         }
 
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 20px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #a0a0a0;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
             width: 100%;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        button:disabled {
-            background-color: #B0B0B0;
-            cursor: not-allowed;
+            padding: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
         }
 
         #loading {
             display: none;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 1rem;
         }
 
         .spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            border-left-color: var(--primary-color);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #0066ff;
             border-radius: 50%;
             width: 30px;
             height: 30px;
@@ -97,150 +147,84 @@
         }
 
         @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        #userDetails,
-        #result {
-            display: none;
-        }
-
-        .user-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .user-info div {
-            background-color: #F8F8F8;
-            padding: 15px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .user-info h3 {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 5px;
-        }
-
-        .user-info p {
-            font-size: 16px;
-            font-weight: 500;
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         #generatedEmail {
             white-space: pre-wrap;
-            font-size: 14px;
-            line-height: 1.6;
-            background-color: #F8F8F8;
-            padding: 15px;
-            border-radius: var(--border-radius);
-            border: 1px solid #E0E0E0;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #E0E0E0;
-            border-radius: var(--border-radius);
-            font-size: 14px;
-        }
-
-        .form-group textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        #editForm {
-            display: none;
-            margin-top: 20px;
-        }
-
-        #editForm input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #E0E0E0;
-            border-radius: var(--border-radius);
-        }
-
-        #editForm button {
-            background-color: var(--primary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 1rem;
             color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
+            min-height: 200px;
         }
 
-        #editForm button:hover {
-            background-color: #0056b3;
-        }
-
-        @media (max-width: 600px) {
-            .card {
-                padding: 20px;
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
             }
 
-            h1 {
-                font-size: 20px;
+            .nav-links {
+                display: none;
             }
 
-            button {
-                padding: 10px 16px;
-                font-size: 14px;
+            .container {
+                padding-top: 6rem;
             }
         }
     </style>
 </head>
-
 <body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><img src="./logo_genmail.jpg" alt="GenMail Logo"></span>
+            GenMail
+        </a>
+        <div class="nav-links">
+            <a href="landing_page.html">Home</a>
+           
+            <a href="login.html">Login</a>
+            <a href="signin.html" class="btn">Sign Up →</a>
+        </div>
+    </nav>
+
     <div class="container">
         <div id="loading">
             <div class="spinner"></div>
             <p>Fetching User Details...</p>
-            <br />
         </div>
         <div id="userDetails" class="card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2>Your Details</h2>
-                <button onclick="signout()" style="width: 150px;">Sign-out</button>
-                <button id="editBtn" style="width: fit-content; background-color: #007AFF;">Edit</button>
+                <h2>User Details</h2>
+                <button onclick="signout()" class="btn">Sign-out</button>
+                <button id="editBtn" class="btn">Show/Edit</button>
             </div>
             <div class="user-info">
                 <!-- User details will be here -->
             </div>
-            <form id="editForm">
-                <input type="text" id="editName" placeholder="Name">
-                <input type="text" id="editCollege" placeholder="College">
-                <input type="text" id="editBranch" placeholder="Branch">
-                <input type="text" id="editYear" placeholder="Year">
-                <input type="text" id="editSkills" placeholder="Skills">
-                <button type="submit">Save Changes</button>
+            <form id="editForm" style="display: none;">
+                <div class="form-group">
+                    <input type="text" id="editName" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editCollege" placeholder="College">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editBranch" placeholder="Branch">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editYear" placeholder="Year">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editSkills" placeholder="Skills">
+                </div>
+                <button type="submit" class="btn">Save Changes</button>
             </form>
         </div>
         <div class="card">
-            <h1>Cold Email Generator for Indian Students</h1>
+            <h1>Cold Email Generator</h1>
             <div class="form-group">
                 <label for="experience">Years of Experience</label>
                 <input type="number" id="experience" min="0" max="50" placeholder="Enter your years of experience">
@@ -268,16 +252,14 @@
             </div>
             <div class="form-group">
                 <label for="additionalInfo">Additional Information</label>
-                <textarea id="additionalInfo"
-                    placeholder="Enter any additional information you'd like to include in the email"></textarea>
+                <textarea id="additionalInfo" placeholder="Enter any additional information you'd like to include in the email"></textarea>
             </div>
-
-            <button id="generateBtn">Generate Email</button>
+            <button id="generateBtn" class="btn">Generate Email</button>
         </div>
-        <div id="result" class="card">
+        <div id="result" class="card" style="display: none;">
             <h2>Generated Cold Email</h2>
             <pre id="generatedEmail"></pre>
-            <button style="width: fit-content; align-items: center;" id="copyBtn">Copy Mail</button>
+            <button id="copyBtn" class="btn">Copy Email</button>
         </div>
     </div>
 
@@ -408,7 +390,6 @@
 
             console.log("User data for email generation:", data);
 
-
             const prompt = `Generate a professional cold email for an Indian college student with the following details:
             Student Name: ${data.name}
             College: ${data.college}
@@ -429,7 +410,6 @@
 
             console.log('Prompt:', prompt);
 
-            
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
             fetch(apiUrl, {
@@ -459,7 +439,16 @@
                     document.getElementById('loading').style.display = 'none';
                 });
         }
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 11, 20, 0.95)';
+                navbar.style.backdropFilter = 'blur(5px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
     </script>
 </body>
-
 </html>

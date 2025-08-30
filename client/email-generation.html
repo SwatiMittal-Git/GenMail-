@@ -5,57 +5,185 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GenMail - Email Generation</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #0a0b14;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 11, 20, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            border-radius: 8px;
+            height: 55px;
+            width: 55px;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
         .email-generation {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .email-generation h1 {
-            text-align: left;
+
+        h1, h2 {
+            color: #0066ff;
+            margin-bottom: 1rem;
         }
+
         .email-form textarea {
             width: 100%;
             height: 300px;
-            margin-bottom: 20px;
-            padding: 10px;
-            font-size: 16px;
-        }
-        .email-form button {
-            background-color: #333;
-            color: #fff;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
             border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+            border-radius: 8px;
+            color: white;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
             cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: #0066ff;
+            color: white;
+            border: none;
+            font-size: 1rem;
         }
-        .email-form button:hover {
-            background-color: #555;
+
+        .btn:hover {
+            background: #0052cc;
         }
+
         #loading {
             display: none;
-            margin-top: 10px;
+            margin-top: 1rem;
+            color: #a0a0a0;
         }
+
         #userDetails, #jobDetails {
-            margin-bottom: 20px;
+            margin-bottom: 2rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        #userDetails h2, #jobDetails h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #userDetails p, #jobDetails p {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .container {
+                padding-top: 6rem;
+            }
         }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon"><img src="./logo_genmail.jpg" alt="GenMail Logo"></span>
+            GenMail
+        </a>
+        <div class="nav-links">
+            <a href="landing_page.html">Home</a>
+            <a href="jobs.html">Job Portal</a>
+           
+        </div>
+    </nav>
+
     <div class="container">
         <div class="email-generation">
             <h1>Generate Email for Job Application</h1>
             <div id="userDetails"></div>
             <div id="jobDetails"></div>
-            <button id="generateBtn" style="background-color:rgb(46, 102, 223); padding: 10px; border-radius: 10px; ">Generate Email</button>
+            <button id="generateBtn" class="btn">Generate Email</button>
             <div class="email-form">
-                <h2>Generated Email</h2>
+                <h2><center>Generated Email</center></h2>
                 <textarea id="generatedEmail" readonly></textarea>
-                
                 <div id="loading">Generating email...</div>
             </div>
         </div>
     </div>
+
     <script>
         const storedJob = JSON.parse(localStorage.getItem('selectedJob'));
         const storedUser = JSON.parse(localStorage.getItem('user'));
@@ -133,7 +261,6 @@
             document.getElementById('generateBtn').disabled = true;
             document.getElementById('loading').style.display = 'block';
 
-     
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
             fetch(apiUrl, {
@@ -161,6 +288,18 @@
                     document.getElementById('loading').style.display = 'none';
                 });
         }
+
+        // Add navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 11, 20, 0.95)';
+                navbar.style.backdropFilter = 'blur(5px)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
     </script>
 </body>
 </html>
